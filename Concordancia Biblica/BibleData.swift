@@ -7,11 +7,11 @@
 
 import Foundation
 
-class BibleData: ObservableObject {
-    static let shared = BibleData()
+class BibleData {
+    //static let shared = BibleData()
     
     @Published var bible: Bible?
-    @Published var allVerses: [Verse] = []
+    @Published var allVerses: [Bible.Book.Chapter.Verse] = []
     @Published var favorites: [UUID] = []
 
     private init() {
@@ -47,34 +47,7 @@ class BibleData: ObservableObject {
         }
     }
 
-    func filteredVerses(for searchText: String, selectedTab: Int) -> [VerseDetail] {
-        var versesToSearch: [Verse] = []
-
-        switch selectedTab {
-        case 1:
-            versesToSearch = allVerses.filter { verse in
-                bible?.books.contains(where: { $0.testament == .old && $0.chapters.contains(where: { $0.verses.values.contains(where: { $0.id == verse.id }) }) }) ?? false
-            }
-        case 2:
-            versesToSearch = allVerses.filter { verse in
-                bible?.books.contains(where: { $0.testament == .new && $0.chapters.contains(where: { $0.verses.values.contains(where: { $0.id == verse.id }) }) }) ?? false
-            }
-        default:
-            versesToSearch = allVerses
-        }
-
-        return versesToSearch.compactMap { verse in
-            if verse.text.localizedCaseInsensitiveContains(searchText) {
-                if let book = bible?.books.first(where: { $0.chapters.contains(where: { $0.verses.values.contains(where: { $0.id == verse.id }) }) }),
-                   let chapter = book.chapters.first(where: { $0.verses.values.contains(where: { $0.id == verse.id }) }),
-                   let verseNumber = chapter.verses.first(where: { $0.value.id == verse.id })?.key,
-                   let verseNumberInt = Int(verseNumber) {
-                    return VerseDetail(bookName: book.name, chapterNumber: chapter.chapter, verseNumber: verseNumberInt, verseText: verse.text)
-                }
-            }
-            return nil
-        }
-    }
+   
     
     func getVerseTitle(verse: UUID) -> String {
         if let verseDetail = getVerseDetail(for: verse) {

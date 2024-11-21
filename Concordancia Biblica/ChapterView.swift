@@ -10,23 +10,24 @@ import SwiftUI
 struct ChapterView: View {
     let bookName: String
     let chapterNumber: Int
-    let verses: [(key: String, value: Verse)]
+    let verses: String
     let highlightedVerseId: UUID
     
     @Environment(\.presentationMode) var presentationMode
+    
     
     var body: some View {
         VStack {
             List(0..<verses.count, id: \.self) { index in
                 VStack(alignment: .leading) {
-                    let verse = verses[index].value
-                    if verse.id == highlightedVerseId {
-                        Text("\(verses[index].key). \(verse.text)")
-                            .background(Color.yellow)
-                            .cornerRadius(8)
-                    } else {
-                        Text("\(verses[index].key). \(verse.text)")
-                    }
+//                    let verse = verses[index].value
+//                    if verse.id == highlightedVerseId {
+//                        Text("\(verses[index].key). \(verse.text)")
+//                            .background(Color.yellow)
+//                            .cornerRadius(8)
+//                    } else {
+//                        Text("\(verses[index].key). \(verse.text)")
+//                    }
                 }
             }
         }
@@ -41,3 +42,4 @@ struct ChapterView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 }
+

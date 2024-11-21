@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		BB00BA5C2CEED795004686E1 /* Bundle-Decodable.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00BA5B2CEED795004686E1 /* Bundle-Decodable.swift */; };
 		BB65556D2C2798EA00713890 /* Concordancia_BiblicaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB65556C2C2798EA00713890 /* Concordancia_BiblicaApp.swift */; };
 		BB65556F2C2798EA00713890 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB65556E2C2798EA00713890 /* ContentView.swift */; };
 		BB6555712C2798EC00713890 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB6555702C2798EC00713890 /* Assets.xcassets */; };
@@ -25,6 +26,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		BB00BA5B2CEED795004686E1 /* Bundle-Decodable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bundle-Decodable.swift"; sourceTree = "<group>"; };
 		BB6555692C2798EA00713890 /* Concordancia Biblica.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Concordancia Biblica.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		BB65556C2C2798EA00713890 /* Concordancia_BiblicaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Concordancia_BiblicaApp.swift; sourceTree = "<group>"; };
 		BB65556E2C2798EA00713890 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -79,6 +81,7 @@
 				BB6555822C27C6DE00713890 /* VerseDetailView.swift */,
 				BB6555802C27A9F300713890 /* SearchView.swift */,
 				BB65557C2C27A60900713890 /* BibleData.swift */,
+				BB00BA5B2CEED795004686E1 /* Bundle-Decodable.swift */,
 				BB65557A2C27A57F00713890 /* Bible.swift */,
 				BB65557E2C27A6D000713890 /* bible_rvr1960.json */,
 				BB65556C2C2798EA00713890 /* Concordancia_BiblicaApp.swift */,
@@ -175,6 +178,7 @@
 				BB65556F2C2798EA00713890 /* ContentView.swift in Sources */,
 				BB65556D2C2798EA00713890 /* Concordancia_BiblicaApp.swift in Sources */,
 				BB6555852C27C70E00713890 /* ChapterView.swift in Sources */,
+				BB00BA5C2CEED795004686E1 /* Bundle-Decodable.swift in Sources */,
 				BB6555892C27C76900713890 /* SettingsView.swift in Sources */,
 				BB6555812C27A9F300713890 /* SearchView.swift in Sources */,
 				BB65558D2C27CCD600713890 /* StringNormalization.swift in Sources */,

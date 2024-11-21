@@ -10,13 +10,13 @@ import SwiftUI
 @main
 struct Concordancia_BiblicaApp: App {
     init() {
-           _ = BibleData.shared
+           //_ = BibleData.shared
        }
 
        var body: some Scene {
            WindowGroup {
                ContentView()
-                   .environmentObject(BibleData.shared)
+                   //.environmentObject(BibleData.shared)
            }
        }
    }

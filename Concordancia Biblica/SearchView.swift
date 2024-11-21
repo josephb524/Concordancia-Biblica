@@ -8,42 +8,81 @@
 import SwiftUI
 
 struct SearchView: View {
-    @EnvironmentObject var bibleData: BibleData
+    //@EnvironmentObject var bibleData: BibleData
+    
+    let bible = Bundle.main.decode("bible_rvr1960.json")
+    
+    
     @State private var searchText = ""
     @State private var selectedTab = 0
     @State private var searchActivated = false
-
-    var filteredVerses: [VerseDetail] {
-        let trimmedSearchText = searchText.trimmingCharacters(in: .whitespaces).normalized()
-        guard searchActivated, !trimmedSearchText.isEmpty else { return [] }
-
-        let selectedBooks: [Book]
+    
+    func bibleSearch(for searchText: String, selectedTab: Int) -> [VerseDetail] {
+        // Step 1: Filter the books according to selectedTab
+        let booksToSearch: [Bible.Book]
         switch selectedTab {
-        case 1:
-            selectedBooks = bibleData.bible?.books.filter { $0.testament == .old } ?? []
-        case 2:
-            selectedBooks = bibleData.bible?.books.filter { $0.testament == .new } ?? []
-        default:
-            selectedBooks = bibleData.bible?.books ?? []
+        case 1: // Old Testament
+            booksToSearch = bible.books.filter { $0.testament == .old }
+        case 2: // New Testament
+            booksToSearch = bible.books.filter { $0.testament == .new }
+        default: // Whole Bible
+            booksToSearch = bible.books
         }
 
-        var verseDetails: [VerseDetail] = []
-
-        for book in selectedBooks {
-            for chapter in book.chapters {
-                for (verseNumber, verse) in chapter.verses.sorted(by: { $0.key < $1.key }) {
-                    if verse.text.normalized().contains(trimmedSearchText) {
+        // Step 2: Collect all verses from the selected books
+        let versesToSearch = booksToSearch.flatMap { book in
+            book.chapters.flatMap { chapter in
+                chapter.verses.compactMap { (verseNumber, verse) -> VerseDetail? in
+                    // Step 3: Filter verses that contain the searchText
+                    if verse.text.localizedCaseInsensitiveContains(searchText) {
                         if let verseNumberInt = Int(verseNumber) {
-                            let verseDetail = VerseDetail(id: verse.id, bookName: book.name, chapterNumber: chapter.chapter, verseNumber: verseNumberInt, verseText: verse.text)
-                            verseDetails.append(verseDetail)
+                            return VerseDetail(
+                                bookName: book.name,
+                                chapterNumber: chapter.chapter,
+                                verseNumber: verseNumberInt,
+                                verseText: verse.text
+                            )
                         }
                     }
+                    return nil
                 }
             }
         }
 
-        return verseDetails
+        return versesToSearch
     }
+
+//    var filteredVerses: [VerseDetail] {
+//        let trimmedSearchText = searchText.trimmingCharacters(in: .whitespaces).normalized()
+//        guard searchActivated, !trimmedSearchText.isEmpty else { return [] }
+//
+//        let selectedBooks: Bible
+//        switch selectedTab {
+//        case 1:
+//                selectedBooks = oldTestament
+//        case 2:
+//                selectedBooks = newTestament
+//        default:
+//                selectedBooks = bible
+//        }
+//
+//        var verseDetails: [VerseDetail] = []
+//
+////        for book in selectedBooks {
+////            for chapter in book.chapters {
+////                for (verseNumber, verse) in chapter.verses.sorted(by: { $0.key < $1.key }) {
+////                    if verse.text.normalized().contains(trimmedSearchText) {
+////                        if let verseNumberInt = Int(verseNumber) {
+////                            let verseDetail = VerseDetail(id: verse.id, bookName: book.name, chapterNumber: chapter.chapter, verseNumber: verseNumberInt, verseText: verse.text)
+////                            verseDetails.append(verseDetail)
+////                        }
+////                    }
+////                }
+////            }
+////        }
+//
+//        return verseDetails
+//    }
 
     var body: some View {
         NavigationView {
@@ -61,13 +100,17 @@ struct SearchView: View {
                 }
                 .pickerStyle(SegmentedPickerStyle())
                 .padding()
-
-                List(filteredVerses) { verseDetail in
-                    NavigationLink(destination: VerseDetailView(verse: Verse(id: verseDetail.id, text: verseDetail.verseText), searchText: searchText)) {
+                
+                var searchResult = bibleSearch(for: searchText, selectedTab: selectedTab)
+                
+                List(searchResult) { verse in
+                    NavigationLink {
+                        VerseDetailView(verseDetails: verse, searchText: searchText)
+                    } label: {
                         VStack(alignment: .leading) {
-                            Text("\(verseDetail.bookName.capitalized) \(verseDetail.chapterNumber):\(verseDetail.verseNumber)")
+                            Text("\(verse.bookName.capitalized) \(verse.chapterNumber):\(verse.verseNumber)")
                                 .font(.headline)
-                            Text(verseDetail.verseText)
+                            Text(verse.verseText)
                         }
                     }
                 }

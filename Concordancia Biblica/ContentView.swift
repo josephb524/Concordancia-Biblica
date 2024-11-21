@@ -14,13 +14,13 @@ struct ContentView: View {
                 .tabItem {
                     Label("Search", systemImage: "magnifyingglass")
                 }
-                .environmentObject(BibleData.shared)
+                //.environmentObject(BibleData.shared)
                 
             FavoritesView()
                 .tabItem {
                     Label("Favorites", systemImage: "star.fill")
                 }
-                .environmentObject(BibleData.shared)  // Provide the BibleData environment object
+                //.environmentObject(BibleData.shared)  // Provide the BibleData environment object
             
             SettingsView()
                 .tabItem {

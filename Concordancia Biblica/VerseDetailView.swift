@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct VerseDetailView: View {
-    let verse: Verse
+    let verseDetails: VerseDetail
     let searchText: String
     @State private var isFavorite: Bool = false
     @Environment(\.presentationMode) var presentationMode
@@ -31,7 +31,7 @@ struct VerseDetailView: View {
             
             //ScrollView {
                 VStack(alignment: .leading) {
-                    HighlightHelper.highlightSearchTerm(in: verse.text, searchTerm: searchText)
+                    HighlightHelper.highlightSearchTerm(in: verseDetails.text, searchTerm: searchText)
                         .padding()
                 }
             //}
@@ -93,22 +93,22 @@ struct VerseDetailView: View {
 //                    .clipShape(Circle())
             }
         })
-        .navigationTitle(BibleData.shared.getVerseTitle(verse: verse.id))
+        .navigationTitle(BibleData.shared.getVerseTitle(verse: verseDetails.id))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear(perform: checkIfFavorite)
     }
     
     private func toggleFavorite() {
         if isFavorite {
-            BibleData.shared.removeFromFavorites(verseId: verse.id)
+            BibleData.shared.removeFromFavorites(verseId: verseDetails.id)
         } else {
-            BibleData.shared.addToFavorites(verseId: verse.id)
+            BibleData.shared.addToFavorites(verseId: verseDetails.id)
         }
         isFavorite.toggle()
     }
     
     private func checkIfFavorite() {
-        isFavorite = BibleData.shared.isFavorite(verseId: verse.id)
+        isFavorite = BibleData.shared.isFavorite(verseId: verseDetails.id)
     }
     
     private func shareVerse() {
