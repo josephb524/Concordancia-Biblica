@@ -10,6 +10,8 @@ import SwiftUI
 struct VerseDetailView: View {
     let verseDetails: VerseDetail
     let searchText: String
+    let bible: Bible
+    
     @State private var isFavorite: Bool = false
     @Environment(\.presentationMode) var presentationMode
     
@@ -31,7 +33,7 @@ struct VerseDetailView: View {
             
             //ScrollView {
                 VStack(alignment: .leading) {
-                    HighlightHelper.highlightSearchTerm(in: verseDetails.text, searchTerm: searchText)
+                    HighlightHelper.highlightSearchTerm(in: verseDetails.verseText, searchTerm: searchText)
                         .padding()
                 }
             //}
@@ -72,16 +74,16 @@ struct VerseDetailView: View {
             Image(systemName: "arrow.left")
                 .foregroundColor(.black)
         },trailing: HStack {
-            NavigationLink(
-                destination: getChapterView(),
-                label: {
+            NavigationLink{
+                ChapterView(chapter: getChapter(bookName: verseDetails.bookName, chapterNumber: verseDetails.chapterNumber), bookName: verseDetails.bookName, highlightedVerseId: verseDetails.id)
+            } label: {
                     Image(systemName: "book.fill")
 //                        .padding()
 //                        .background(Color.green)
 //                        .foregroundColor(.white)
 //                        .clipShape(Circle())
                 }
-            )
+            
             
             Button(action: {
                 shareVerse()
@@ -93,50 +95,51 @@ struct VerseDetailView: View {
 //                    .clipShape(Circle())
             }
         })
-        .navigationTitle(BibleData.shared.getVerseTitle(verse: verseDetails.id))
+        .navigationTitle(String("\(verseDetails.bookName) \(verseDetails.chapterNumber):\(verseDetails.verseNumber)"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear(perform: checkIfFavorite)
     }
     
     private func toggleFavorite() {
         if isFavorite {
-            BibleData.shared.removeFromFavorites(verseId: verseDetails.id)
+            //BibleData.shared.removeFromFavorites(verseId: verseDetails.id)
         } else {
-            BibleData.shared.addToFavorites(verseId: verseDetails.id)
+            //BibleData.shared.addToFavorites(verseId: verseDetails.id)
         }
         isFavorite.toggle()
     }
     
     private func checkIfFavorite() {
-        isFavorite = BibleData.shared.isFavorite(verseId: verseDetails.id)
+        //isFavorite = BibleData.shared.isFavorite(verseId: verseDetails.id)
     }
     
     private func shareVerse() {
         // Implement share functionality
     }
     
-    private func getChapter(for verseId: UUID) -> (bookName: String, chapterNumber: Int, verses: [(key: String, value: Verse)])? {
-        for book in BibleData.shared.bible?.books ?? [] {
-            for chapter in book.chapters {
-                if chapter.verses.values.contains(where: { $0.id == verseId }) {
-                    let sortedVerses = chapter.verses.sorted { Int($0.key)! < Int($1.key)! }
-                    return (book.name, chapter.chapter, sortedVerses)
+    private func getChapter(bookName: String, chapterNumber: Int) -> Book.Chapter {
+        for book in bible.books {
+            if book.name == bookName {
+                for chapter in book.chapters {
+                    if chapter.chapter == chapterNumber {
+                        return chapter
+                    }
                 }
             }
         }
-        return nil
+        return Book.Chapter(chapter: 0, verses: [])
     }
     
-    private func getChapterView() -> some View {
-        if let chapter = getChapter(for: verse.id) {
-            return AnyView(ChapterView(
-                bookName: chapter.bookName,
-                chapterNumber: chapter.chapterNumber,
-                verses: chapter.verses,
-                highlightedVerseId: verse.id
-            ))
-        } else {
-            return AnyView(Text("Chapter not found"))
-        }
-    }
+//    private func getChapterView() -> some View {
+//        if let chapter = getChapter(for: verseDetail.verse.id) {
+//            return AnyView(ChapterView(
+//                bookName: chapter.bookName,
+//                chapterNumber: chapter.chapterNumber,
+//                verses: chapter.verses,
+//                highlightedVerseId: verse.id
+//            ))
+//        } else {
+//            return AnyView(Text("Chapter not found"))
+//        }
+//    }
 }

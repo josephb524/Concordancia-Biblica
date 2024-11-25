@@ -14,38 +14,31 @@ enum Testament: String, Codable {
 
 struct Bible: Codable {
     let books: [Book]
+}
+
+struct Book: Codable {
+    let name: String
+    let testament: Testament
+    let chapters: [Chapter]
     
-    struct Book: Codable {
-        let name: String
-        let chapters: [Chapter]
-        let testament: Testament
+    struct Chapter: Codable {
+        let chapter: Int
+        let verses: [Verse]
         
-//        enum CodingKeys: String, CodingKey {
-//            case name, chapters, testament
-//        }
-        
-        struct Chapter: Codable, Identifiable {
-            let id: UUID
-            let chapter: Int
-            let verses: [String: Verse]
+        struct Verse: Codable, Identifiable {
+            let id: String
+            let verseNumber: Int
+            let text: String
             
-//            enum CodingKeys: String, CodingKey {
-//                case chapter, verses
-//            }
-            
-            struct Verse: Codable, Identifiable {
-                let id: UUID
-                let text: String
-            }
         }
     }
 }
 
 struct VerseDetail: Identifiable, Codable {
-    var id = UUID()
+    let id: String
     let bookName: String
     let chapterNumber: Int
-    let verseNumber: Int
+    let verseNumber: Int     
     let verseText: String
 }
 

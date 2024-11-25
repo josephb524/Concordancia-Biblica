@@ -6,28 +6,32 @@
 //
 
 import SwiftUI
-
+//YOU NEED TO PASS THE BOOK TOO SO YOU CAN DO A SEARCH WITH THE BOOKNAME AND CHAPTERNUMBER
 struct ChapterView: View {
+    let chapter: Book.Chapter
     let bookName: String
-    let chapterNumber: Int
-    let verses: String
-    let highlightedVerseId: UUID
+    //    let chapterNumber: Int
+    //let verses: String
+    let highlightedVerseId: String
+    // Computed property to get the sorted verse numbers
+    //    var sortedVerseNumbers: [String] {
+    //        chapter.verses.keys.sorted { Int($0)! < Int($1)! }
+    //    }
+    
     
     @Environment(\.presentationMode) var presentationMode
     
     
     var body: some View {
         VStack {
-            List(0..<verses.count, id: \.self) { index in
-                VStack(alignment: .leading) {
-//                    let verse = verses[index].value
-//                    if verse.id == highlightedVerseId {
-//                        Text("\(verses[index].key). \(verse.text)")
-//                            .background(Color.yellow)
-//                            .cornerRadius(8)
-//                    } else {
-//                        Text("\(verses[index].key). \(verse.text)")
-//                    }
+            List {
+                ForEach(chapter.verses) { verse in
+                    VStack(alignment: .leading) {
+                        Text("\(String(verse.verseNumber)). \(verse.text)")
+                            .background(verse.id == highlightedVerseId ? Color.yellow : Color.clear)
+                            .cornerRadius(8)
+                    }
+                    
                 }
             }
         }
@@ -38,7 +42,7 @@ struct ChapterView: View {
             Image(systemName: "arrow.left")
                 .foregroundColor(.black)
         })
-        .navigationTitle("\(bookName.capitalized) \(chapterNumber)")
+        .navigationTitle("\(bookName.capitalized) \(chapter.chapter)")
         .navigationBarTitleDisplayMode(.inline)
     }
 }

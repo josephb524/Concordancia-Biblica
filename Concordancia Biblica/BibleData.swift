@@ -11,7 +11,7 @@ class BibleData {
     //static let shared = BibleData()
     
     @Published var bible: Bible?
-    @Published var allVerses: [Bible.Book.Chapter.Verse] = []
+    @Published var allVerses: [Book.Chapter.Verse] = []
     @Published var favorites: [UUID] = []
 
     private init() {
@@ -20,55 +20,55 @@ class BibleData {
     }
 
     func loadJSON() {
-        if let url = Bundle.main.url(forResource: "bible_rvr1960", withExtension: "json") {
-            do {
-                let data = try Data(contentsOf: url)
-                let decoder = JSONDecoder()
-                let decodedData = try decoder.decode(Bible.self, from: data)
-                DispatchQueue.main.async {
-                    self.bible = decodedData
-                    self.collectAllVerses()
-                }
-            } catch {
-                print("Error loading JSON: \(error)")
-            }
-        }
+//        if let url = Bundle.main.url(forResource: "bible_rvr1960", withExtension: "json") {
+//            do {
+//                let data = try Data(contentsOf: url)
+//                let decoder = JSONDecoder()
+//                let decodedData = try decoder.decode(Bible.self, from: data)
+//                DispatchQueue.main.async {
+//                    self.bible = decodedData
+//                    self.collectAllVerses()
+//                }
+//            } catch {
+//                print("Error loading JSON: \(error)")
+//            }
+//        }
     }
 
-    private func collectAllVerses() {
-        guard let bible = bible else { return }
-        for book in bible.books {
-            for chapter in book.chapters {
-                let sortedVerses = chapter.verses.sorted { $0.key < $1.key }
-                for verse in sortedVerses {
-                    allVerses.append(verse.value)
-                }
-            }
-        }
-    }
+//    private func collectAllVerses() {
+//        guard let bible = bible else { return }
+//        for book in bible.books {
+//            for chapter in book.chapters {
+//                let sortedVerses = chapter.verses.sorted { $0.key < $1.key }
+//                for verse in sortedVerses {
+//                    allVerses.append(verse.value)
+//                }
+//            }
+//        }
+//    }
 
    
     
-    func getVerseTitle(verse: UUID) -> String {
-        if let verseDetail = getVerseDetail(for: verse) {
-            return "\(verseDetail.bookName.capitalized) \(verseDetail.chapterNumber):\(verseDetail.verseNumber)"
-        }
-        return ""
-    }
+//    func getVerseTitle(verse: UUID) -> String {
+//        if let verseDetail = getVerseDetail(for: verse) {
+//            return "\(verseDetail.bookName.capitalized) \(verseDetail.chapterNumber):\(verseDetail.verseNumber)"
+//        }
+//        return ""
+//    }
 
-    func getVerseDetail(for verseId: UUID) -> VerseDetail? {
-        for book in bible?.books ?? [] {
-            for chapter in book.chapters {
-                if let verseNumber = chapter.verses.keys.first(where: { chapter.verses[$0]?.id == verseId }) {
-                    if let verseNumberInt = Int(verseNumber) {
-                        let verseDetail = VerseDetail(id: verseId, bookName: book.name, chapterNumber: chapter.chapter, verseNumber: verseNumberInt, verseText: chapter.verses[verseNumber]?.text ?? "")
-                        return verseDetail
-                    }
-                }
-            }
-        }
-        return nil
-    }
+//    func getVerseDetail(for verseId: UUID) -> VerseDetail? {
+//        for book in bible?.books ?? [] {
+//            for chapter in book.chapters {
+//                if let verseNumber = chapter.verses.keys.first(where: { chapter.verses[$0]?.id == verseId }) {
+//                    if let verseNumberInt = Int(verseNumber) {
+//                        let verseDetail = VerseDetail(id: verseId, bookName: book.name, chapterNumber: chapter.chapter, verseNumber: verseNumberInt, verseText: chapter.verses[verseNumber]?.text ?? "")
+//                        return verseDetail
+//                    }
+//                }
+//            }
+//        }
+//        return nil
+//    }
 
     func addToFavorites(verseId: UUID) {
         if !favorites.contains(verseId) {

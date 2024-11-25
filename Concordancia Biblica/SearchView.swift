@@ -10,8 +10,11 @@ import SwiftUI
 struct SearchView: View {
     //@EnvironmentObject var bibleData: BibleData
     
-    let bible = Bundle.main.decode("bible_rvr1960.json")
+    let bible: Bible = Bundle.main.decode("bible_rvr1960.json")
     
+    var searchResult: [VerseDetail] {
+        bibleSearch(for: searchText, selectedTab: selectedTab)
+    }
     
     @State private var searchText = ""
     @State private var selectedTab = 0
@@ -19,7 +22,7 @@ struct SearchView: View {
     
     func bibleSearch(for searchText: String, selectedTab: Int) -> [VerseDetail] {
         // Step 1: Filter the books according to selectedTab
-        let booksToSearch: [Bible.Book]
+        let booksToSearch: [Book]
         switch selectedTab {
         case 1: // Old Testament
             booksToSearch = bible.books.filter { $0.testament == .old }
@@ -28,71 +31,46 @@ struct SearchView: View {
         default: // Whole Bible
             booksToSearch = bible.books
         }
-
+        
+        let normalizedSearchText = searchText.normalized()
+        
         // Step 2: Collect all verses from the selected books
         let versesToSearch = booksToSearch.flatMap { book in
             book.chapters.flatMap { chapter in
-                chapter.verses.compactMap { (verseNumber, verse) -> VerseDetail? in
-                    // Step 3: Filter verses that contain the searchText
-                    if verse.text.localizedCaseInsensitiveContains(searchText) {
-                        if let verseNumberInt = Int(verseNumber) {
-                            return VerseDetail(
-                                bookName: book.name,
-                                chapterNumber: chapter.chapter,
-                                verseNumber: verseNumberInt,
-                                verseText: verse.text
-                            )
-                        }
+                chapter.verses.compactMap { verse -> VerseDetail? in
+                    let normalizedVerseText = verse.text.normalized()
+                    
+                    if normalizedVerseText.contains(normalizedSearchText) {
+                        return VerseDetail(
+                            id: verse.id,
+                            bookName: book.name,
+                            chapterNumber: chapter.chapter,
+                            verseNumber: verse.verseNumber,
+                            verseText: verse.text
+                        )
                     }
                     return nil
                 }
             }
         }
-
+        
         return versesToSearch
     }
-
-//    var filteredVerses: [VerseDetail] {
-//        let trimmedSearchText = searchText.trimmingCharacters(in: .whitespaces).normalized()
-//        guard searchActivated, !trimmedSearchText.isEmpty else { return [] }
-//
-//        let selectedBooks: Bible
-//        switch selectedTab {
-//        case 1:
-//                selectedBooks = oldTestament
-//        case 2:
-//                selectedBooks = newTestament
-//        default:
-//                selectedBooks = bible
-//        }
-//
-//        var verseDetails: [VerseDetail] = []
-//
-////        for book in selectedBooks {
-////            for chapter in book.chapters {
-////                for (verseNumber, verse) in chapter.verses.sorted(by: { $0.key < $1.key }) {
-////                    if verse.text.normalized().contains(trimmedSearchText) {
-////                        if let verseNumberInt = Int(verseNumber) {
-////                            let verseDetail = VerseDetail(id: verse.id, bookName: book.name, chapterNumber: chapter.chapter, verseNumber: verseNumberInt, verseText: verse.text)
-////                            verseDetails.append(verseDetail)
-////                        }
-////                    }
-////                }
-////            }
-////        }
-//
-//        return verseDetails
-//    }
-
+    
     var body: some View {
         NavigationView {
             VStack {
-                SearchBar(text: $searchText, onCommit: {
-                    searchActivated = true
-                }, onClear: {
-                    searchActivated = false
-                })
+                SearchBar(
+                    text: $searchText,
+                    onCommit: {
+                        searchActivated = true
+                    },
+                    onClear: {
+                        searchActivated = false
+                    }
+                )
                 .padding(.horizontal)
+                
                 Picker("", selection: $selectedTab) {
                     Text("Biblia").tag(0)
                     Text("AT").tag(1)
@@ -101,24 +79,26 @@ struct SearchView: View {
                 .pickerStyle(SegmentedPickerStyle())
                 .padding()
                 
-                var searchResult = bibleSearch(for: searchText, selectedTab: selectedTab)
-                
-                List(searchResult) { verse in
-                    NavigationLink {
-                        VerseDetailView(verseDetails: verse, searchText: searchText)
-                    } label: {
-                        VStack(alignment: .leading) {
-                            Text("\(verse.bookName.capitalized) \(verse.chapterNumber):\(verse.verseNumber)")
-                                .font(.headline)
-                            Text(verse.verseText)
+                List {
+                    ForEach(searchResult) { verseDetail in
+                        NavigationLink {
+                            VerseDetailView(verseDetails: verseDetail, searchText: searchText, bible: bible)
+                        } label: {
+                            VStack(alignment: .leading) {
+                                Text("\(verseDetail.bookName.capitalized) \(verseDetail.chapterNumber):\(verseDetail.verseNumber)")
+                                    .font(.headline)
+                                Text(verseDetail.verseText)
+                            }
                         }
                     }
                 }
             }
             .navigationTitle("Concordancia")
-            
         }
     }
 }
 
-
+//create a preview
+#Preview {
+    Text("Hello, World!")
+}
