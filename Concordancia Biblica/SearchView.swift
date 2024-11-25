@@ -12,24 +12,31 @@ struct SearchView: View {
     
     let bible: Bible = Bundle.main.decode("bible_rvr1960.json")
     
-    var searchResult: [VerseDetail] {
-        bibleSearch(for: searchText, selectedTab: selectedTab)
-    }
+    //    var searchResult: [VerseDetail] {
+    //        if searchActivated && !searchText.isEmpty {
+    //            return bibleSearch(for: searchText, selectedTab: selectedTab)
+    //        } else {
+    //            return []
+    //        }
+    //    }
     
     @State private var searchText = ""
+    @State private var lastSearchText: String = ""
     @State private var selectedTab = 0
+    @State private var searchResult: [VerseDetail] = []
     @State private var searchActivated = false
+    @FocusState private var isSearchFieldFocused: Bool
     
     func bibleSearch(for searchText: String, selectedTab: Int) -> [VerseDetail] {
         // Step 1: Filter the books according to selectedTab
         let booksToSearch: [Book]
         switch selectedTab {
-        case 1: // Old Testament
-            booksToSearch = bible.books.filter { $0.testament == .old }
-        case 2: // New Testament
-            booksToSearch = bible.books.filter { $0.testament == .new }
-        default: // Whole Bible
-            booksToSearch = bible.books
+            case 1: // Old Testament
+                booksToSearch = bible.books.filter { $0.testament == .old }
+            case 2: // New Testament
+                booksToSearch = bible.books.filter { $0.testament == .new }
+            default: // Whole Bible
+                booksToSearch = bible.books
         }
         
         let normalizedSearchText = searchText.normalized()
@@ -63,13 +70,29 @@ struct SearchView: View {
                 SearchBar(
                     text: $searchText,
                     onCommit: {
-                        searchActivated = true
+                        // Perform search when the user taps the search button
+                        searchResult = bibleSearch(for: searchText, selectedTab: selectedTab)
+                        lastSearchText = searchText
+                        // Dismiss the keyboard
+                        isSearchFieldFocused = false
                     },
                     onClear: {
-                        searchActivated = false
+                        // Clear search results when the search bar is cleared
+                        //                        searchText = ""
+                        //                        searchResult = []
+                        //                        searchActivated = false
                     }
                 )
                 .padding(.horizontal)
+                .focused($isSearchFieldFocused)
+                .toolbar {
+                    ToolbarItemGroup(placement: .keyboard) {
+                        Spacer()
+                        Button("Done") {
+                            isSearchFieldFocused = false
+                        }
+                    }
+                }
                 
                 Picker("", selection: $selectedTab) {
                     Text("Biblia").tag(0)
@@ -79,10 +102,11 @@ struct SearchView: View {
                 .pickerStyle(SegmentedPickerStyle())
                 .padding()
                 
+                //if !searchResult.isEmpty  {
                 List {
                     ForEach(searchResult) { verseDetail in
                         NavigationLink {
-                            VerseDetailView(verseDetails: verseDetail, searchText: searchText, bible: bible)
+                            VerseDetailView(verseDetails: verseDetail, searchText: lastSearchText, bible: bible)
                         } label: {
                             VStack(alignment: .leading) {
                                 Text("\(verseDetail.bookName.capitalized) \(verseDetail.chapterNumber):\(verseDetail.verseNumber)")
@@ -92,6 +116,13 @@ struct SearchView: View {
                         }
                     }
                 }
+                
+                //                } else {
+                //
+                //                    Image(systemName: "magnifyingglass")
+                //                        .font(.title)
+                //                        .foregroundColor(.secondary)
+                //                }
             }
             .navigationTitle("Concordancia")
         }
