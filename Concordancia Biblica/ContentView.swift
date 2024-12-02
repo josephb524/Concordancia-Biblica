@@ -8,26 +8,43 @@
 import SwiftUI
 
 struct ContentView: View {
+    @AppStorage("isDarkMode") private var isDarkMode = false
+    let bible: Bible = Bundle.main.decode("bible_rvr1960.json")
+    @StateObject private var favoritesManager = FavoritesManager()
+    
+//    init() {
+//        setupTabBarAppearance()
+//    }
+    
     var body: some View {
         TabView {
-            SearchView()
+            SearchView(bible: bible)
                 .tabItem {
                     Label("Search", systemImage: "magnifyingglass")
                 }
-                //.environmentObject(BibleData.shared)
-                
-            FavoritesView()
+                .environmentObject(favoritesManager)
+            
+            FavoritesView(bible: bible)
                 .tabItem {
                     Label("Favorites", systemImage: "star.fill")
                 }
-                //.environmentObject(BibleData.shared)  // Provide the BibleData environment object
+                .environmentObject(favoritesManager)
             
             SettingsView()
                 .tabItem {
                     Label("Settings", systemImage: "gearshape")
                 }
         }
+        .preferredColorScheme(isDarkMode ? .dark : .light)
     }
+    private func setupTabBarAppearance() {
+            let appearance = UITabBarAppearance()
+            appearance.configureWithOpaqueBackground()
+            appearance.backgroundColor = UIColor.systemGray // Change background color here
+            
+            UITabBar.appearance().standardAppearance = appearance
+            UITabBar.appearance().scrollEdgeAppearance = appearance
+        }
 }
 
 #Preview {

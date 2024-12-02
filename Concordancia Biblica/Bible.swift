@@ -34,7 +34,7 @@ struct Book: Codable {
     }
 }
 
-struct VerseDetail: Identifiable, Codable {
+struct VerseDetail: Identifiable, Codable, Equatable {
     let id: String
     let bookName: String
     let chapterNumber: Int

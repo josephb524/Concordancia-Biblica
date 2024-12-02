@@ -8,109 +8,125 @@
 import SwiftUI
 
 struct VerseDetailView: View {
-    let verseDetails: VerseDetail
-    let searchText: String
-    let bible: Bible
+    @EnvironmentObject var favoritesManager: FavoritesManager
     
+    let searchText: String
+    let searchResults: [VerseDetail]
+    let bible: Bible
+    @State private var index: Int
     @State private var isFavorite: Bool = false
+    
+    var verseDetails: VerseDetail {
+        searchResults[index]
+    }
+    
+    init(searchText: String, searchResults: [VerseDetail], index: Int, bible: Bible) {
+        self.searchText = searchText
+        self.bible = bible
+        self.searchResults = searchResults
+        _index = State(initialValue: index)
+    }
+    
     @Environment(\.presentationMode) var presentationMode
     
     var body: some View {
-        VStack {
-            
-            HStack {
-                Spacer()
-                Button(action: toggleFavorite) {
-                    Image(systemName: isFavorite ? "star.fill" : "star")
-                        .foregroundColor(Color.yellow)
-                        .font(.largeTitle)
-                        .padding()
-    //                    .background(isFavorite ? Color.yellow : Color.white)
-    //                    .foregroundColor(.white)
-    //                    .clipShape(Circle())
+        NavigationStack {
+            VStack {
+                HStack {
+                    Spacer()
+                    Button(action: toggleFavorite) {
+                        Image(systemName: isFavorite ? "star.fill" : "star")
+                            .foregroundColor(Color.yellow)
+                            .font(.largeTitle)
+                            .padding()
+                    }
                 }
-            }
-            
-            //ScrollView {
+                
                 VStack(alignment: .leading) {
                     HighlightHelper.highlightSearchTerm(in: verseDetails.verseText, searchTerm: searchText)
-                        .padding()
-                }
-            //}
-            
-            Spacer()
-            
-            HStack {
-                Button(action: {
-                    // Implement previous verse navigation
-                }) {
-                    Image(systemName: "arrow.left")
-                        .padding()
-                        .background(Color.gray)
-                        .foregroundColor(.white)
-                        .clipShape(Circle())
+                        .padding(.horizontal, 10)
                 }
                 
                 Spacer()
                 
-                Button(action: {
-                    // Implement next verse navigation
-                }) {
-                    Image(systemName: "arrow.right")
-                        .padding()
-                        .background(Color.gray)
-                        .foregroundColor(.white)
-                        .clipShape(Circle())
+                HStack {
+                    Button(action: previousVerse) {
+                        Image(systemName: "arrow.left")
+                            .padding()
+                            .background(Color.gray)
+                            .foregroundColor(.white)
+                            .clipShape(Circle())
+                    }
+                    .disabled(index == 0)
+                    
+                    Spacer()
+                    
+                    Button(action: nextVerse) {
+                        Image(systemName: "arrow.right")
+                            .padding()
+                            .background(Color.gray)
+                            .foregroundColor(.white)
+                            .clipShape(Circle())
+                    }
+                    .disabled(index >= searchResults.count - 1)
                 }
+                .padding()
+                
+                Spacer()
             }
-            .padding()
-            
-            Spacer()
+            .navigationBarItems(leading: backButton, trailing: navigationButtons)
+            .navigationBarBackButtonHidden(true)
+            .toolbarBackground(Colors.shared.navigationBarGradient, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+            .navigationTitle("\(verseDetails.bookName) \(verseDetails.chapterNumber):\(verseDetails.verseNumber)")
+            .navigationBarTitleDisplayMode(.inline)
+            .onAppear(perform: checkIfFavorite)
+            .onChange(of: index) { _ in
+                checkIfFavorite()
+            }
         }
-        .navigationBarBackButtonHidden(true)
-        .navigationBarItems(leading: Button(action: {
+    }
+    
+    private var backButton: some View {
+        Button(action: {
             presentationMode.wrappedValue.dismiss()
         }) {
             Image(systemName: "arrow.left")
-                .foregroundColor(.black)
-        },trailing: HStack {
-            NavigationLink{
-                ChapterView(chapter: getChapter(bookName: verseDetails.bookName, chapterNumber: verseDetails.chapterNumber), bookName: verseDetails.bookName, highlightedVerseId: verseDetails.id)
+                .foregroundColor(Color.primary)
+        }
+    }
+    
+    private var navigationButtons: some View {
+        HStack {
+            NavigationLink {
+                ChapterView(
+                    chapter: getChapter(bookName: verseDetails.bookName, chapterNumber: verseDetails.chapterNumber),
+                    bookName: verseDetails.bookName,
+                    highlightedVerseId: verseDetails.id
+                )
             } label: {
-                    Image(systemName: "book.fill")
-//                        .padding()
-//                        .background(Color.green)
-//                        .foregroundColor(.white)
-//                        .clipShape(Circle())
-                }
-            
-            
-            Button(action: {
-                shareVerse()
-            }) {
-                Image(systemName: "square.and.arrow.up")
-//                    .padding()
-//                    .background(Color.blue)
-//                    .foregroundColor(.white)
-//                    .clipShape(Circle())
+                Image(systemName: "book.pages")
+                    .foregroundStyle(Color.primary)
             }
-        })
-        .navigationTitle(String("\(verseDetails.bookName) \(verseDetails.chapterNumber):\(verseDetails.verseNumber)"))
-        .navigationBarTitleDisplayMode(.inline)
-        .onAppear(perform: checkIfFavorite)
+            
+            Button(action: shareVerse) {
+                Image(systemName: "square.and.arrow.up")
+                    .foregroundStyle(Color.primary)
+            }
+        }
     }
     
     private func toggleFavorite() {
         if isFavorite {
-            //BibleData.shared.removeFromFavorites(verseId: verseDetails.id)
+            favoritesManager.removeFromFavorites(verseId: verseDetails.id)
         } else {
-            //BibleData.shared.addToFavorites(verseId: verseDetails.id)
+            favoritesManager.addToFavorites(verseDetail: verseDetails)
         }
         isFavorite.toggle()
     }
     
     private func checkIfFavorite() {
-        //isFavorite = BibleData.shared.isFavorite(verseId: verseDetails.id)
+        isFavorite = favoritesManager.isFavorite(verseId: verseDetails.id)
     }
     
     private func shareVerse() {
@@ -130,16 +146,29 @@ struct VerseDetailView: View {
         return Book.Chapter(chapter: 0, verses: [])
     }
     
-//    private func getChapterView() -> some View {
-//        if let chapter = getChapter(for: verseDetail.verse.id) {
-//            return AnyView(ChapterView(
-//                bookName: chapter.bookName,
-//                chapterNumber: chapter.chapterNumber,
-//                verses: chapter.verses,
-//                highlightedVerseId: verse.id
-//            ))
-//        } else {
-//            return AnyView(Text("Chapter not found"))
-//        }
-//    }
+    private func previousVerse() {
+        if index > 0 {
+            index -= 1
+        }
+    }
+    
+    private func nextVerse() {
+        if index < searchResults.count - 1 {
+            index += 1
+        }
+    }
 }
+
+#Preview {
+    
+    let favoritesManager = FavoritesManager()
+    let bible: Bible = Bundle.main.decode("bible_rvr1960.json")
+    let verseDetails = [VerseDetail(id: bible.books[0].chapters[0].verses[0].id, bookName: bible.books[0].name, chapterNumber: 1, verseNumber: 1, verseText: String(bible.books[0].chapters[0].verses[0].text)), VerseDetail(id: bible.books[0].chapters[0].verses[1].id, bookName: bible.books[0].name, chapterNumber: 1, verseNumber: 2, verseText: String(bible.books[0].chapters[0].verses[1].text))]
+    
+    VerseDetailView(searchText: "", searchResults: verseDetails, index: 0, bible: bible)
+        .environmentObject(favoritesManager)
+        
+}
+
+
+

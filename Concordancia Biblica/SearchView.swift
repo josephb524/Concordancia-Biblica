@@ -8,17 +8,8 @@
 import SwiftUI
 
 struct SearchView: View {
-    //@EnvironmentObject var bibleData: BibleData
     
-    let bible: Bible = Bundle.main.decode("bible_rvr1960.json")
-    
-    //    var searchResult: [VerseDetail] {
-    //        if searchActivated && !searchText.isEmpty {
-    //            return bibleSearch(for: searchText, selectedTab: selectedTab)
-    //        } else {
-    //            return []
-    //        }
-    //    }
+    let bible: Bible
     
     @State private var searchText = ""
     @State private var lastSearchText: String = ""
@@ -42,7 +33,7 @@ struct SearchView: View {
         let normalizedSearchText = searchText.normalized()
         
         // Step 2: Collect all verses from the selected books
-        let versesToSearch = booksToSearch.flatMap { book in
+        let versesResult = booksToSearch.flatMap { book in
             book.chapters.flatMap { chapter in
                 chapter.verses.compactMap { verse -> VerseDetail? in
                     let normalizedVerseText = verse.text.normalized()
@@ -61,7 +52,7 @@ struct SearchView: View {
             }
         }
         
-        return versesToSearch
+        return versesResult
     }
     
     var body: some View {
@@ -77,22 +68,11 @@ struct SearchView: View {
                         isSearchFieldFocused = false
                     },
                     onClear: {
-                        // Clear search results when the search bar is cleared
-                        //                        searchText = ""
-                        //                        searchResult = []
-                        //                        searchActivated = false
                     }
                 )
                 .padding(.horizontal)
                 .focused($isSearchFieldFocused)
-                .toolbar {
-                    ToolbarItemGroup(placement: .keyboard) {
-                        Spacer()
-                        Button("Done") {
-                            isSearchFieldFocused = false
-                        }
-                    }
-                }
+                
                 
                 Picker("", selection: $selectedTab) {
                     Text("Biblia").tag(0)
@@ -102,34 +82,60 @@ struct SearchView: View {
                 .pickerStyle(SegmentedPickerStyle())
                 .padding()
                 
-                //if !searchResult.isEmpty  {
-                List {
-                    ForEach(searchResult) { verseDetail in
-                        NavigationLink {
-                            VerseDetailView(verseDetails: verseDetail, searchText: lastSearchText, bible: bible)
-                        } label: {
-                            VStack(alignment: .leading) {
-                                Text("\(verseDetail.bookName.capitalized) \(verseDetail.chapterNumber):\(verseDetail.verseNumber)")
-                                    .font(.headline)
-                                Text(verseDetail.verseText)
+                VStack {
+                    if searchResult.isEmpty {
+                        //                        Spacer()
+                        //                        Image(systemName: "magnifyingglass")
+                        //                            .font(.largeTitle)
+                        //                            .foregroundColor(.secondary)
+                        Spacer()
+                        //fix this later
+                    } else if lastSearchText != "" && searchResult.count == 0 {
+                        Spacer()
+                        Image(systemName: "magnifyingglass")
+                            .font(.largeTitle)
+                            .foregroundColor(.secondary)
+                        Spacer()
+                    } else {
+                        List {
+                            ForEach(Array(searchResult.enumerated()), id: \.element.id) { index, verseDetail in
+                                NavigationLink {
+                                    VerseDetailView(
+                                        searchText: lastSearchText,
+                                        searchResults: searchResult,
+                                        index: index,
+                                        bible: bible
+                                    )
+                                } label: {
+                                    VStack(alignment: .leading) {
+                                        Text("\(verseDetail.bookName.capitalized) \(verseDetail.chapterNumber):\(verseDetail.verseNumber)")
+                                            .font(.headline)
+                                        Text(verseDetail.verseText)
+                                    }
+                                }
+                            }
+                        }
+                        .toolbar {
+                            ToolbarItem(placement: .keyboard) {
+                                Button("Done") {
+                                    isSearchFieldFocused = false // Dismiss the keyboard
+                                }
                             }
                         }
                     }
                 }
                 
-                //                } else {
-                //
-                //                    Image(systemName: "magnifyingglass")
-                //                        .font(.title)
-                //                        .foregroundColor(.secondary)
-                //                }
             }
             .navigationTitle("Concordancia")
+            .toolbarBackground(Colors.shared.navigationBarGradient, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
         }
     }
 }
 
 //create a preview
 #Preview {
-    Text("Hello, World!")
+    let bible: Bible = Bundle.main.decode("bible_rvr1960.json")
+    
+    SearchView(bible: bible)
 }

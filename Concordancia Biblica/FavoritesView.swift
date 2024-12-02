@@ -4,38 +4,56 @@
 //
 //  Created by Jose Pimentel on 6/22/24.
 //
-//refactore
+
 import SwiftUI
 
 struct FavoritesView: View {
-    //@EnvironmentObject var bibleData: BibleData
+    
+    @EnvironmentObject var favoritesManager: FavoritesManager
+    
+    let bible: Bible
 
     var body: some View {
         NavigationView {
             VStack {
-//                List {
-//                    ForEach(bibleData.favorites, id: \.self) { favoriteId in
-//                        if let favorite = bibleData.getVerseDetail(for: favoriteId) {
-//                            NavigationLink(destination: VerseDetailView(verse: Verse(id: favorite.id, text: favorite.verseText), searchText: "")) {
-//                                VStack(alignment: .leading) {
-//                                    Text("\(favorite.bookName.capitalized) \(favorite.chapterNumber):\(favorite.verseNumber)")
-//                                        .font(.headline)
-//                                    Text(favorite.verseText)                                                                    .font(.body)
-//
-//                                }
-//                            }
-//                        }
-//                    }
-//                    .onDelete(perform: delete)
-//                }
+                if favoritesManager.favoriteVerses.isEmpty {
+                    Text("No favorites yet.")
+                        .foregroundColor(.gray)
+                        .padding()
+                } else {
+                    List {
+                        ForEach(favoritesManager.favoriteVerses) { favorite in
+                            NavigationLink {
+                                VerseDetailView(
+                                    searchText: "",
+                                    searchResults: favoritesManager.favoriteVerses,
+                                    index: favoritesManager.favoriteVerses.firstIndex(where: { $0.id == favorite.id }) ?? 0,
+                                    bible: bible
+                                )
+                            } label: {
+                                VStack(alignment: .leading) {
+                                    Text("\(favorite.bookName.capitalized) \(favorite.chapterNumber):\(favorite.verseNumber)")
+                                        .font(.headline)
+                                    Text(favorite.verseText)
+                                        .font(.body)
+                                }
+                            }
+                        }
+                        .onDelete(perform: delete)
+                    }
+                }
             }
             .navigationTitle("Favorites")
+            .toolbarBackground(Colors.shared.navigationBarGradient, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
             .navigationBarItems(trailing: EditButton())
         }
     }
 
-//    private func delete(at offsets: IndexSet) {
-//        bibleData.favorites.remove(atOffsets: offsets)
-//        bibleData.saveFavorites()
-//    }
+    private func delete(at offsets: IndexSet) {
+        for index in offsets {
+            let verseId = favoritesManager.favoriteVerses[index].id
+            favoritesManager.removeFromFavorites(verseId: verseId)
+        }
+    }
 }

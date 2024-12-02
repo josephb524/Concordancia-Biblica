@@ -8,24 +8,32 @@
 import SwiftUI
 
 struct SettingsView: View {
-    @Environment(\.colorScheme) var colorScheme
-    @State private var isDarkMode = false
-    @State private var fontSize: CGFloat = 14
+    @AppStorage("isDarkMode") private var isDarkMode = false
     
     var body: some View {
-        Form {
-            Toggle(isOn: $isDarkMode) {
-                Text("Dark Mode")
+        NavigationStack {
+            Form {
+                Toggle(isOn: $isDarkMode) {
+                    Text("Dark Mode")
+                }
             }
-            .onChange(of: isDarkMode) { value in
-                UIApplication.shared.windows.first?.overrideUserInterfaceStyle = value ? .dark : .light
-            }
-            
-            VStack {
-                Text("Font Size: \(Int(fontSize))")
-                Slider(value: $fontSize, in: 12...24, step: 1)
-            }
+            .navigationTitle("Configuraciones")
+            .toolbarBackground(Colors.shared.navigationBarGradient, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+            .padding(.top, 5)
         }
-        .navigationTitle("Configuraciones")
     }
+}
+
+#Preview {
+    let navigationBarGradient = LinearGradient(
+        gradient: Gradient(colors: [
+            Color.blue,
+            Color.purple,
+            Color.cyan
+        ]),
+        startPoint: .leading,
+        endPoint: .trailing
+    )
+    SettingsView()
 }

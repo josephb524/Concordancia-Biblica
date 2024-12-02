@@ -8,12 +8,12 @@
 
 /* Begin PBXBuildFile section */
 		BB00BA5C2CEED795004686E1 /* Bundle-Decodable.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00BA5B2CEED795004686E1 /* Bundle-Decodable.swift */; };
+		BB34039A2CFD4BC300A3BE8A /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3403992CFD4BC300A3BE8A /* Colors.swift */; };
 		BB65556D2C2798EA00713890 /* Concordancia_BiblicaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB65556C2C2798EA00713890 /* Concordancia_BiblicaApp.swift */; };
 		BB65556F2C2798EA00713890 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB65556E2C2798EA00713890 /* ContentView.swift */; };
 		BB6555712C2798EC00713890 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB6555702C2798EC00713890 /* Assets.xcassets */; };
 		BB6555742C2798EC00713890 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB6555732C2798EC00713890 /* Preview Assets.xcassets */; };
 		BB65557B2C27A57F00713890 /* Bible.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB65557A2C27A57F00713890 /* Bible.swift */; };
-		BB65557D2C27A60900713890 /* BibleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB65557C2C27A60900713890 /* BibleData.swift */; };
 		BB65557F2C27A6D000713890 /* bible_rvr1960.json in Resources */ = {isa = PBXBuildFile; fileRef = BB65557E2C27A6D000713890 /* bible_rvr1960.json */; };
 		BB6555812C27A9F300713890 /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6555802C27A9F300713890 /* SearchView.swift */; };
 		BB6555832C27C6DE00713890 /* VerseDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6555822C27C6DE00713890 /* VerseDetailView.swift */; };
@@ -23,17 +23,19 @@
 		BB65558B2C27C83D00713890 /* SearchBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB65558A2C27C83D00713890 /* SearchBar.swift */; };
 		BB65558D2C27CCD600713890 /* StringNormalization.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB65558C2C27CCD600713890 /* StringNormalization.swift */; };
 		BB6555912C3B620A00713890 /* TextHighlighter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6555902C3B620A00713890 /* TextHighlighter.swift */; };
+		BB8E0F282CF55D4000ABD9DB /* AppStorageCodable.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB8E0F272CF55D4000ABD9DB /* AppStorageCodable.swift */; };
+		BB8E0F2A2CF5631D00ABD9DB /* FavoritesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB8E0F292CF5631D00ABD9DB /* FavoritesManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		BB00BA5B2CEED795004686E1 /* Bundle-Decodable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bundle-Decodable.swift"; sourceTree = "<group>"; };
+		BB3403992CFD4BC300A3BE8A /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
 		BB6555692C2798EA00713890 /* Concordancia Biblica.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Concordancia Biblica.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		BB65556C2C2798EA00713890 /* Concordancia_BiblicaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Concordancia_BiblicaApp.swift; sourceTree = "<group>"; };
 		BB65556E2C2798EA00713890 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		BB6555702C2798EC00713890 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		BB6555732C2798EC00713890 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		BB65557A2C27A57F00713890 /* Bible.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bible.swift; sourceTree = "<group>"; };
-		BB65557C2C27A60900713890 /* BibleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleData.swift; sourceTree = "<group>"; };
 		BB65557E2C27A6D000713890 /* bible_rvr1960.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = bible_rvr1960.json; sourceTree = "<group>"; };
 		BB6555802C27A9F300713890 /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
 		BB6555822C27C6DE00713890 /* VerseDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerseDetailView.swift; sourceTree = "<group>"; };
@@ -43,6 +45,8 @@
 		BB65558A2C27C83D00713890 /* SearchBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchBar.swift; sourceTree = "<group>"; };
 		BB65558C2C27CCD600713890 /* StringNormalization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringNormalization.swift; sourceTree = "<group>"; };
 		BB6555902C3B620A00713890 /* TextHighlighter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextHighlighter.swift; sourceTree = "<group>"; };
+		BB8E0F272CF55D4000ABD9DB /* AppStorageCodable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStorageCodable.swift; sourceTree = "<group>"; };
+		BB8E0F292CF5631D00ABD9DB /* FavoritesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -80,12 +84,14 @@
 				BB6555842C27C70E00713890 /* ChapterView.swift */,
 				BB6555822C27C6DE00713890 /* VerseDetailView.swift */,
 				BB6555802C27A9F300713890 /* SearchView.swift */,
-				BB65557C2C27A60900713890 /* BibleData.swift */,
+				BB8E0F292CF5631D00ABD9DB /* FavoritesManager.swift */,
+				BB8E0F272CF55D4000ABD9DB /* AppStorageCodable.swift */,
 				BB00BA5B2CEED795004686E1 /* Bundle-Decodable.swift */,
 				BB65557A2C27A57F00713890 /* Bible.swift */,
 				BB65557E2C27A6D000713890 /* bible_rvr1960.json */,
 				BB65556C2C2798EA00713890 /* Concordancia_BiblicaApp.swift */,
 				BB65556E2C2798EA00713890 /* ContentView.swift */,
+				BB3403992CFD4BC300A3BE8A /* Colors.swift */,
 				BB6555882C27C76900713890 /* SettingsView.swift */,
 				BB65558A2C27C83D00713890 /* SearchBar.swift */,
 				BB65558C2C27CCD600713890 /* StringNormalization.swift */,
@@ -175,6 +181,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				BB6555912C3B620A00713890 /* TextHighlighter.swift in Sources */,
+				BB34039A2CFD4BC300A3BE8A /* Colors.swift in Sources */,
+				BB8E0F2A2CF5631D00ABD9DB /* FavoritesManager.swift in Sources */,
 				BB65556F2C2798EA00713890 /* ContentView.swift in Sources */,
 				BB65556D2C2798EA00713890 /* Concordancia_BiblicaApp.swift in Sources */,
 				BB6555852C27C70E00713890 /* ChapterView.swift in Sources */,
@@ -183,7 +191,7 @@
 				BB6555812C27A9F300713890 /* SearchView.swift in Sources */,
 				BB65558D2C27CCD600713890 /* StringNormalization.swift in Sources */,
 				BB6555872C27C73600713890 /* FavoritesView.swift in Sources */,
-				BB65557D2C27A60900713890 /* BibleData.swift in Sources */,
+				BB8E0F282CF55D4000ABD9DB /* AppStorageCodable.swift in Sources */,
 				BB65558B2C27C83D00713890 /* SearchBar.swift in Sources */,
 				BB65557B2C27A57F00713890 /* Bible.swift in Sources */,
 				BB6555832C27C6DE00713890 /* VerseDetailView.swift in Sources */,
