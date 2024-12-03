@@ -53,9 +53,10 @@ struct VerseDetailView: View {
                     Button(action: previousVerse) {
                         Image(systemName: "arrow.left")
                             .padding()
-                            .background(Color.gray)
-                            .foregroundColor(.white)
+                            .foregroundColor(Color.primary)
+                            .background(Circle().stroke(Color.gray, lineWidth: 2))
                             .clipShape(Circle())
+                            
                     }
                     .disabled(index == 0)
                     
@@ -64,8 +65,8 @@ struct VerseDetailView: View {
                     Button(action: nextVerse) {
                         Image(systemName: "arrow.right")
                             .padding()
-                            .background(Color.gray)
-                            .foregroundColor(.white)
+                            .foregroundColor(Color.primary)
+                            .background(Circle().stroke(Color.gray, lineWidth: 2))
                             .clipShape(Circle())
                     }
                     .disabled(index >= searchResults.count - 1)

@@ -83,18 +83,14 @@ struct SearchView: View {
                 .padding()
                 
                 VStack {
-                    if searchResult.isEmpty {
-                        //                        Spacer()
-                        //                        Image(systemName: "magnifyingglass")
-                        //                            .font(.largeTitle)
-                        //                            .foregroundColor(.secondary)
+                    if lastSearchText == "" {
                         Spacer()
-                        //fix this later
-                    } else if lastSearchText != "" && searchResult.count == 0 {
+                    } else if lastSearchText != "" && searchResult.isEmpty {
                         Spacer()
                         Image(systemName: "magnifyingglass")
                             .font(.largeTitle)
                             .foregroundColor(.secondary)
+                        Text("No hay resultados")
                         Spacer()
                     } else {
                         List {
@@ -115,16 +111,8 @@ struct SearchView: View {
                                 }
                             }
                         }
-                        .toolbar {
-                            ToolbarItem(placement: .keyboard) {
-                                Button("Done") {
-                                    isSearchFieldFocused = false // Dismiss the keyboard
-                                }
-                            }
-                        }
                     }
                 }
-                
             }
             .navigationTitle("Concordancia")
             .toolbarBackground(Colors.shared.navigationBarGradient, for: .navigationBar)

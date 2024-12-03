@@ -16,6 +16,7 @@ struct SearchBar: UIViewRepresentable {
         @Binding var text: String
         var onCommit: () -> Void
         var onClear: () -> Void
+        weak var searchBarInstance: UISearchBar?
 
         init(text: Binding<String>, onCommit: @escaping () -> Void, onClear: @escaping () -> Void) {
             _text = text
@@ -31,13 +32,18 @@ struct SearchBar: UIViewRepresentable {
         }
 
         func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
-                    searchBar.resignFirstResponder()
-                    onCommit()
-                }
-        
+            searchBar.resignFirstResponder()
+            onCommit()
+        }
+
         func searchBarCancelButtonClicked(_ searchBar: UISearchBar) {
-                    searchBar.resignFirstResponder()
-                }
+            searchBar.resignFirstResponder()
+        }
+
+        @objc func doneButtonTapped() {
+            // Dismiss the keyboard
+            searchBarInstance?.resignFirstResponder()
+        }
     }
 
     func makeCoordinator() -> Coordinator {
@@ -46,8 +52,22 @@ struct SearchBar: UIViewRepresentable {
 
     func makeUIView(context: Context) -> UISearchBar {
         let searchBar = UISearchBar(frame: .zero)
+        context.coordinator.searchBarInstance = searchBar // Assign the UISearchBar instance
         searchBar.delegate = context.coordinator
         searchBar.placeholder = "Buscar palabra"
+
+        // Create the toolbar with the Done button
+        let toolbar = UIToolbar()
+        toolbar.sizeToFit()
+        let flexSpace = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
+        let doneButton = UIBarButtonItem(title: "Done", style: .done, target: context.coordinator, action: #selector(context.coordinator.doneButtonTapped))
+        toolbar.items = [flexSpace, doneButton]
+
+        // Find the UITextField inside UISearchBar and set its inputAccessoryView
+        if let textField = searchBar.value(forKey: "searchField") as? UITextField {
+            textField.inputAccessoryView = toolbar
+        }
+
         return searchBar
     }
 
@@ -55,35 +75,3 @@ struct SearchBar: UIViewRepresentable {
         uiView.text = text
     }
 }
-//import SwiftUI
-//
-//struct SearchBar: UIViewRepresentable {
-//    @Binding var text: String
-//
-//    class Coordinator: NSObject, UISearchBarDelegate {
-//        @Binding var text: String
-//
-//        init(text: Binding<String>) {
-//            _text = text
-//        }
-//
-//        func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
-//            text = searchText
-//        }
-//    }
-//
-//    func makeCoordinator() -> Coordinator {
-//        return Coordinator(text: $text)
-//    }
-//
-//    func makeUIView(context: Context) -> UISearchBar {
-//        let searchBar = UISearchBar(frame: .zero)
-//        searchBar.delegate = context.coordinator
-//        searchBar.placeholder = "Buscar palabra"
-//        return searchBar
-//    }
-//
-//    func updateUIView(_ uiView: UISearchBar, context: Context) {
-//        uiView.text = text
-//    }
-//}

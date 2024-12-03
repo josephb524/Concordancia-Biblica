@@ -23,27 +23,31 @@ struct ChapterView: View {
     
     
     var body: some View {
-        VStack {
-            List {
-                ForEach(chapter.verses) { verse in
-                    VStack(alignment: .leading) {
-                        Text("\(String(verse.verseNumber)). \(verse.text)")
-                            .background(verse.id == highlightedVerseId ? Color.yellow : Color.clear)
-                            .cornerRadius(8)
+        NavigationStack {
+            VStack {
+                List {
+                    ForEach(chapter.verses) { verse in
+                        VStack(alignment: .leading) {
+                            Text("\(String(verse.verseNumber)). \(verse.text)")
+                                .background(verse.id == highlightedVerseId ? Color.yellow : Color.clear)
+                                .cornerRadius(8)
+                        }
+                        
                     }
-                    
                 }
             }
+            .toolbarBackground(Colors.shared.navigationBarGradient, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+            .navigationBarBackButtonHidden(true)
+            .navigationBarItems(leading: Button(action: {
+                presentationMode.wrappedValue.dismiss()
+            }) {
+                Image(systemName: "arrow.left")
+                    .foregroundColor(Color.primary)
+            })
+            .navigationTitle("\(bookName.capitalized) \(chapter.chapter)")
+            .navigationBarTitleDisplayMode(.inline)
         }
-        .navigationBarBackButtonHidden(true)
-        .navigationBarItems(leading: Button(action: {
-            presentationMode.wrappedValue.dismiss()
-        }) {
-            Image(systemName: "arrow.left")
-                .foregroundColor(.black)
-        })
-        .navigationTitle("\(bookName.capitalized) \(chapter.chapter)")
-        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

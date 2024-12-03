@@ -12,35 +12,40 @@ struct ContentView: View {
     let bible: Bible = Bundle.main.decode("bible_rvr1960.json")
     @StateObject private var favoritesManager = FavoritesManager()
     
-//    init() {
-//        setupTabBarAppearance()
-//    }
+    init() {
+        setupTabBarAppearance()
+    }
     
     var body: some View {
-        TabView {
-            SearchView(bible: bible)
-                .tabItem {
-                    Label("Search", systemImage: "magnifyingglass")
-                }
-                .environmentObject(favoritesManager)
-            
-            FavoritesView(bible: bible)
-                .tabItem {
-                    Label("Favorites", systemImage: "star.fill")
-                }
-                .environmentObject(favoritesManager)
-            
-            SettingsView()
-                .tabItem {
-                    Label("Settings", systemImage: "gearshape")
-                }
+        
+        ZStack {
+            Color(.systemBackground)
+                .edgesIgnoringSafeArea(.all)
+            TabView {
+                SearchView(bible: bible)
+                    .tabItem {
+                        Label("Search", systemImage: "magnifyingglass")
+                    }
+                    .environmentObject(favoritesManager)
+                
+                FavoritesView(bible: bible)
+                    .tabItem {
+                        Label("Favorites", systemImage: "star.fill")
+                    }
+                    .environmentObject(favoritesManager)
+                
+                SettingsView()
+                    .tabItem {
+                        Label("Settings", systemImage: "gearshape")
+                    }
+            }
+            .preferredColorScheme(isDarkMode ? .dark : .light)
         }
-        .preferredColorScheme(isDarkMode ? .dark : .light)
     }
     private func setupTabBarAppearance() {
             let appearance = UITabBarAppearance()
             appearance.configureWithOpaqueBackground()
-            appearance.backgroundColor = UIColor.systemGray // Change background color here
+        appearance.backgroundColor = UIColor.systemBackground 
             
             UITabBar.appearance().standardAppearance = appearance
             UITabBar.appearance().scrollEdgeAppearance = appearance
