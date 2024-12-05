@@ -8,18 +8,15 @@
 import SwiftUI
 
 struct SearchView: View {
-    
     let bible: Bible
     
-    @State private var searchText = ""
     @State private var lastSearchText: String = ""
+    @State private var searchText: String = ""
     @State private var selectedTab = 0
     @State private var searchResult: [VerseDetail] = []
-    @State private var searchActivated = false
     @FocusState private var isSearchFieldFocused: Bool
     
     func bibleSearch(for searchText: String, selectedTab: Int) -> [VerseDetail] {
-        // Step 1: Filter the books according to selectedTab
         let booksToSearch: [Book]
         switch selectedTab {
             case 1: // Old Testament
@@ -32,13 +29,10 @@ struct SearchView: View {
         
         let normalizedSearchText = searchText.normalized()
         
-        // Step 2: Collect all verses from the selected books
         let versesResult = booksToSearch.flatMap { book in
             book.chapters.flatMap { chapter in
                 chapter.verses.compactMap { verse -> VerseDetail? in
-                    let normalizedVerseText = verse.text.normalized()
-                    
-                    if normalizedVerseText.contains(normalizedSearchText) {
+                    if verse.text.normalized().contains(normalizedSearchText) {
                         return VerseDetail(
                             id: verse.id,
                             bookName: book.name,
@@ -51,7 +45,6 @@ struct SearchView: View {
                 }
             }
         }
-        
         return versesResult
     }
     
@@ -61,25 +54,23 @@ struct SearchView: View {
                 SearchBar(
                     text: $searchText,
                     onCommit: {
-                        // Perform search when the user taps the search button
                         searchResult = bibleSearch(for: searchText, selectedTab: selectedTab)
                         lastSearchText = searchText
-                        // Dismiss the keyboard
                         isSearchFieldFocused = false
                     },
                     onClear: {
+                        
                     }
                 )
                 .padding(.horizontal)
                 .focused($isSearchFieldFocused)
-                
                 
                 Picker("", selection: $selectedTab) {
                     Text("Biblia").tag(0)
                     Text("AT").tag(1)
                     Text("NT").tag(2)
                 }
-                .pickerStyle(SegmentedPickerStyle())
+                .pickerStyle(.segmented)
                 .padding()
                 
                 VStack {

@@ -15,6 +15,7 @@ struct VerseDetailView: View {
     let bible: Bible
     @State private var index: Int
     @State private var isFavorite: Bool = false
+    @State private var showActionSheet = false
     
     var verseDetails: VerseDetail {
         searchResults[index]
@@ -31,59 +32,81 @@ struct VerseDetailView: View {
     
     var body: some View {
         NavigationStack {
-            VStack {
-                HStack {
-                    Spacer()
-                    Button(action: toggleFavorite) {
-                        Image(systemName: isFavorite ? "star.fill" : "star")
-                            .foregroundColor(Color.yellow)
-                            .font(.largeTitle)
-                            .padding()
+            ZStack {
+                VStack {
+                    HStack {
+                        Spacer()
+                        Button(action: toggleFavorite) {
+                            Image(systemName: isFavorite ? "star.fill" : "star")
+                                .foregroundColor(Color.yellow)
+                                .font(.largeTitle)
+                                .padding()
+                        }
                     }
-                }
-                
-                VStack(alignment: .leading) {
-                    HighlightHelper.highlightSearchTerm(in: verseDetails.verseText, searchTerm: searchText)
-                        .padding(.horizontal, 10)
-                }
-                
-                Spacer()
-                
-                HStack {
-                    Button(action: previousVerse) {
-                        Image(systemName: "arrow.left")
-                            .padding()
-                            .foregroundColor(Color.primary)
-                            .background(Circle().stroke(Color.gray, lineWidth: 2))
-                            .clipShape(Circle())
+                    
+                    VStack(alignment: .leading) {
+                        HighlightHelper.highlightSearchTerm(in: verseDetails.verseText, searchTerm: searchText)
+                            .padding(.horizontal, 10)
+                            .onTapGesture {
+                                showActionSheet = true
+                            }
+                            .transition(.move(edge: .bottom))
+                    }
+                    
+                    Spacer()
+                    
+                    HStack {
+                        Button(action: previousVerse) {
+                            Image(systemName: "arrow.left")
+                                .padding()
+                                .foregroundColor(Color.primary)
+                                .background(Circle().stroke(Color.gray, lineWidth: 2))
+                                .clipShape(Circle())
+                                .opacity(index == 0 ? 0.2 : 1.0)
                             
+                        }
+                        .disabled(index == 0)
+                        
+                        Spacer()
+                        
+                        Button(action: nextVerse) {
+                            Image(systemName: "arrow.right")
+                                .padding()
+                                .foregroundColor(Color.primary)
+                                .background(Circle().stroke(Color.gray, lineWidth: 2))
+                                .clipShape(Circle())
+                                .opacity(index >= searchResults.count - 1 ? 0.2 : 1.0)
+                        }
+                        .disabled(index >= searchResults.count - 1)
                     }
-                    .disabled(index == 0)
+                    .padding()
                     
                     Spacer()
-                    
-                    Button(action: nextVerse) {
-                        Image(systemName: "arrow.right")
-                            .padding()
-                            .foregroundColor(Color.primary)
-                            .background(Circle().stroke(Color.gray, lineWidth: 2))
-                            .clipShape(Circle())
-                    }
-                    .disabled(index >= searchResults.count - 1)
                 }
-                .padding()
-                
-                Spacer()
-            }
-            .navigationBarItems(leading: backButton, trailing: navigationButtons)
-            .navigationBarBackButtonHidden(true)
-            .toolbarBackground(Colors.shared.navigationBarGradient, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
-            .navigationTitle("\(verseDetails.bookName) \(verseDetails.chapterNumber):\(verseDetails.verseNumber)")
-            .navigationBarTitleDisplayMode(.inline)
-            .onAppear(perform: checkIfFavorite)
-            .onChange(of: index) { _ in
-                checkIfFavorite()
+                .navigationBarItems(leading: backButton, trailing: navigationButtons)
+                .navigationBarBackButtonHidden(true)
+                .toolbarBackground(Colors.shared.navigationBarGradient, for: .navigationBar)
+                .toolbarBackground(.visible, for: .navigationBar)
+                .navigationTitle("\(verseDetails.bookName) \(verseDetails.chapterNumber):\(verseDetails.verseNumber)")
+                .navigationBarTitleDisplayMode(.inline)
+                .onAppear(perform: checkIfFavorite)
+                .onChange(of: index) { _ in
+                    checkIfFavorite()
+                }.actionSheet(isPresented: $showActionSheet) {
+                    ActionSheet(
+                        title: Text("Opciones"),
+                        message: Text(""),
+                        buttons: [
+                            .default(Text("Copiar")) {
+                                UIPasteboard.general.string = "\(verseDetails.bookName) \(verseDetails.chapterNumber):\(verseDetails.verseNumber)\n\(verseDetails.verseText)"
+                            },
+                            .default(Text("Favorito")) {
+                                toggleFavorite()
+                            },
+                            .destructive(Text("Cancelar"))
+                        ]
+                    )
+                }
             }
         }
     }
@@ -131,7 +154,7 @@ struct VerseDetailView: View {
     }
     
     private func shareVerse() {
-        // Implement share functionality
+        showActionSheet = true
     }
     
     private func getChapter(bookName: String, chapterNumber: Int) -> Book.Chapter {
@@ -168,7 +191,7 @@ struct VerseDetailView: View {
     
     VerseDetailView(searchText: "", searchResults: verseDetails, index: 0, bible: bible)
         .environmentObject(favoritesManager)
-        
+    
 }
 
 
