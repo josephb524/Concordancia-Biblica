@@ -9,7 +9,7 @@ import SwiftUI
 
 struct SearchView: View {
     let bible: Bible
-    
+    @AppStorage("isDarkMode") private var isDarkMode = false
     @State private var lastSearchText: String = ""
     @State private var searchText: String = ""
     @State private var selectedTab = 0
@@ -75,13 +75,19 @@ struct SearchView: View {
                 
                 VStack {
                     if lastSearchText == "" {
+                        Color(white: isDarkMode ? 0.08 : 0.93)
                         Spacer()
                     } else if lastSearchText != "" && searchResult.isEmpty {
                         Spacer()
-                        Image(systemName: "magnifyingglass")
-                            .font(.largeTitle)
-                            .foregroundColor(.secondary)
-                        Text("No hay resultados")
+                        ZStack {
+                            Color(white: isDarkMode ? 0.08 : 0.93)
+                            VStack {
+                                Image(systemName: "magnifyingglass")
+                                    .font(.largeTitle)
+                                    .foregroundColor(.secondary)
+                                Text("No hay resultados")
+                            }
+                        }
                         Spacer()
                     } else {
                         List {

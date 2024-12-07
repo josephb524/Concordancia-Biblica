@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		BB00BA5C2CEED795004686E1 /* Bundle-Decodable.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00BA5B2CEED795004686E1 /* Bundle-Decodable.swift */; };
 		BB34039A2CFD4BC300A3BE8A /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB3403992CFD4BC300A3BE8A /* Colors.swift */; };
+		BB4E76D92D03E8D900720597 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = BB4E76D82D03E8D900720597 /* LaunchScreen.storyboard */; };
 		BB65556D2C2798EA00713890 /* Concordancia_BiblicaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB65556C2C2798EA00713890 /* Concordancia_BiblicaApp.swift */; };
 		BB65556F2C2798EA00713890 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB65556E2C2798EA00713890 /* ContentView.swift */; };
 		BB6555712C2798EC00713890 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB6555702C2798EC00713890 /* Assets.xcassets */; };
@@ -30,6 +31,8 @@
 /* Begin PBXFileReference section */
 		BB00BA5B2CEED795004686E1 /* Bundle-Decodable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bundle-Decodable.swift"; sourceTree = "<group>"; };
 		BB3403992CFD4BC300A3BE8A /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
+		BB4E76D72D03E35800720597 /* Concordancia-Biblica-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Concordancia-Biblica-Info.plist"; sourceTree = SOURCE_ROOT; };
+		BB4E76D82D03E8D900720597 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		BB6555692C2798EA00713890 /* Concordancia Biblica.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Concordancia Biblica.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		BB65556C2C2798EA00713890 /* Concordancia_BiblicaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Concordancia_BiblicaApp.swift; sourceTree = "<group>"; };
 		BB65556E2C2798EA00713890 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -79,6 +82,7 @@
 		BB65556B2C2798EA00713890 /* Concordancia Biblica */ = {
 			isa = PBXGroup;
 			children = (
+				BB4E76D72D03E35800720597 /* Concordancia-Biblica-Info.plist */,
 				BB6555902C3B620A00713890 /* TextHighlighter.swift */,
 				BB6555862C27C73600713890 /* FavoritesView.swift */,
 				BB6555842C27C70E00713890 /* ChapterView.swift */,
@@ -90,6 +94,7 @@
 				BB65557A2C27A57F00713890 /* Bible.swift */,
 				BB65557E2C27A6D000713890 /* bible_rvr1960.json */,
 				BB65556C2C2798EA00713890 /* Concordancia_BiblicaApp.swift */,
+				BB4E76D82D03E8D900720597 /* LaunchScreen.storyboard */,
 				BB65556E2C2798EA00713890 /* ContentView.swift */,
 				BB3403992CFD4BC300A3BE8A /* Colors.swift */,
 				BB6555882C27C76900713890 /* SettingsView.swift */,
@@ -169,6 +174,7 @@
 			files = (
 				BB6555742C2798EC00713890 /* Preview Assets.xcassets in Resources */,
 				BB6555712C2798EC00713890 /* Assets.xcassets in Resources */,
+				BB4E76D92D03E8D900720597 /* LaunchScreen.storyboard in Resources */,
 				BB65557F2C27A6D000713890 /* bible_rvr1960.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -253,6 +259,8 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = "";
+				INFOPLIST_KEY_UILaunchStoryboardName = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.5;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
@@ -310,6 +318,8 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = "";
+				INFOPLIST_KEY_UILaunchStoryboardName = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.5;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
@@ -325,15 +335,18 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"Concordancia Biblica/Preview Content\"";
 				DEVELOPMENT_TEAM = 57R4ZFVKDM;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Concordancia-Biblica-Info.plist";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -354,15 +367,18 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"Concordancia Biblica/Preview Content\"";
 				DEVELOPMENT_TEAM = 57R4ZFVKDM;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Concordancia-Biblica-Info.plist";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
