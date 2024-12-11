@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-//YOU NEED TO PASS THE BOOK TOO SO YOU CAN DO A SEARCH WITH THE BOOKNAME AND CHAPTERNUMBER
+
 struct ChapterView: View {
     let chapter: Book.Chapter
     let bookName: String
@@ -30,6 +30,7 @@ struct ChapterView: View {
                         VStack(alignment: .leading) {
                             Text("\(String(verse.verseNumber)). \(verse.text)")
                                 .background(verse.id == highlightedVerseId ? Color.yellow : Color.clear)
+                                .foregroundStyle(verse.id == highlightedVerseId ? .black : .primary)
                                 .cornerRadius(8)
                         }
                         

@@ -123,4 +123,5 @@ struct SearchView: View {
     let bible: Bible = Bundle.main.decode("bible_rvr1960.json")
     
     SearchView(bible: bible)
+        .preferredColorScheme(.dark)
 }

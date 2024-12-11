@@ -24,19 +24,19 @@ struct ContentView: View {
             TabView {
                 SearchView(bible: bible)
                     .tabItem {
-                        Label("Search", systemImage: "magnifyingglass")
+                        Label("Buscar", systemImage: "magnifyingglass")
                     }
                     .environmentObject(favoritesManager)
                 
                 FavoritesView(bible: bible)
                     .tabItem {
-                        Label("Favorites", systemImage: "star.fill")
+                        Label("Favoritos", systemImage: "star.fill")
                     }
                     .environmentObject(favoritesManager)
                 
                 SettingsView()
                     .tabItem {
-                        Label("Settings", systemImage: "gearshape")
+                        Label("Configuraciones", systemImage: "gearshape")
                     }
             }
             .preferredColorScheme(isDarkMode ? .dark : .light)
