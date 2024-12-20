@@ -17,7 +17,7 @@ struct FavoritesView: View {
         NavigationView {
             VStack {
                 if favoritesManager.favoriteVerses.isEmpty {
-                    Text("No favorites yet.")
+                    Text("Aún no hay favoritos.")
                         .foregroundColor(.gray)
                         .padding()
                 } else {

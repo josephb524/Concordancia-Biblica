@@ -40,6 +40,7 @@ struct ContentView: View {
                     }
             }
             .preferredColorScheme(isDarkMode ? .dark : .light)
+            .navigationBarBackButtonHidden()
         }
     }
     private func setupTabBarAppearance() {
