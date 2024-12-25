@@ -116,6 +116,7 @@ struct SearchView: View {
             .toolbarBackground(.visible, for: .navigationBar)
             .navigationBarBackButtonHidden()
         }
+        .navigationViewStyle(StackNavigationViewStyle())
     }
 }
 

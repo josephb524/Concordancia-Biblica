@@ -48,6 +48,7 @@ struct FavoritesView: View {
             .toolbarBackground(.visible, for: .navigationBar)
             .navigationBarItems(trailing: EditButton())
         }
+        .navigationViewStyle(StackNavigationViewStyle())
     }
 
     private func delete(at offsets: IndexSet) {
