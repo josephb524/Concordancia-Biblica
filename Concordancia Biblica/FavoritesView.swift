@@ -43,7 +43,7 @@ struct FavoritesView: View {
                     }
                 }
             }
-            .navigationTitle("Favorites")
+            .navigationTitle("Favoritos")
             .toolbarBackground(Colors.shared.navigationBarGradient, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
             .navigationBarItems(trailing: EditButton())
