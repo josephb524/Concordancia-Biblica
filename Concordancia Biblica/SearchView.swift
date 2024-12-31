@@ -104,6 +104,8 @@ struct SearchView: View {
                                         Text("\(verseDetail.bookName.capitalized) \(verseDetail.chapterNumber):\(verseDetail.verseNumber)")
                                             .font(.headline)
                                         Text(verseDetail.verseText)
+                                            .lineLimit(2)
+                                            .truncationMode(.tail)
                                     }
                                 }
                             }

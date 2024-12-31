@@ -35,6 +35,8 @@ struct FavoritesView: View {
                                     Text("\(favorite.bookName.capitalized) \(favorite.chapterNumber):\(favorite.verseNumber)")
                                         .font(.headline)
                                     Text(favorite.verseText)
+                                        .lineLimit(2)
+                                        .truncationMode(.tail)
                                         .font(.body)
                                 }
                             }
