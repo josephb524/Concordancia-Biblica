@@ -26,6 +26,7 @@
 		BB6555912C3B620A00713890 /* TextHighlighter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6555902C3B620A00713890 /* TextHighlighter.swift */; };
 		BB8E0F282CF55D4000ABD9DB /* AppStorageCodable.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB8E0F272CF55D4000ABD9DB /* AppStorageCodable.swift */; };
 		BB8E0F2A2CF5631D00ABD9DB /* FavoritesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB8E0F292CF5631D00ABD9DB /* FavoritesManager.swift */; };
+		BB9EA19F2D4F2A3500D2E201 /* ShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB9EA19E2D4F2A3500D2E201 /* ShareSheet.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -50,6 +51,7 @@
 		BB6555902C3B620A00713890 /* TextHighlighter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextHighlighter.swift; sourceTree = "<group>"; };
 		BB8E0F272CF55D4000ABD9DB /* AppStorageCodable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStorageCodable.swift; sourceTree = "<group>"; };
 		BB8E0F292CF5631D00ABD9DB /* FavoritesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesManager.swift; sourceTree = "<group>"; };
+		BB9EA19E2D4F2A3500D2E201 /* ShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSheet.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -102,6 +104,7 @@
 				BB65558C2C27CCD600713890 /* StringNormalization.swift */,
 				BB6555702C2798EC00713890 /* Assets.xcassets */,
 				BB6555722C2798EC00713890 /* Preview Content */,
+				BB9EA19E2D4F2A3500D2E201 /* ShareSheet.swift */,
 			);
 			path = "Concordancia Biblica";
 			sourceTree = "<group>";
@@ -193,6 +196,7 @@
 				BB65556D2C2798EA00713890 /* Concordancia_BiblicaApp.swift in Sources */,
 				BB6555852C27C70E00713890 /* ChapterView.swift in Sources */,
 				BB00BA5C2CEED795004686E1 /* Bundle-Decodable.swift in Sources */,
+				BB9EA19F2D4F2A3500D2E201 /* ShareSheet.swift in Sources */,
 				BB6555892C27C76900713890 /* SettingsView.swift in Sources */,
 				BB6555812C27A9F300713890 /* SearchView.swift in Sources */,
 				BB65558D2C27CCD600713890 /* StringNormalization.swift in Sources */,

@@ -6,6 +6,8 @@
 //
 
 import SwiftUI
+import Social       // For SLComposeViewController (Twitter/X and Facebook)
+import MessageUI    // For MFMessageComposeViewController (SMS)
 
 struct VerseDetailView: View {
     @EnvironmentObject var favoritesManager: FavoritesManager
@@ -98,7 +100,22 @@ struct VerseDetailView: View {
                         message: Text(""),
                         buttons: [
                             .default(Text("Copiar")) {
-                                UIPasteboard.general.string = "\(verseDetails.bookName) \(verseDetails.chapterNumber):\(verseDetails.verseNumber)\n\(verseDetails.verseText)"
+                                UIPasteboard.general.string = shareVerse()
+                            },
+                            .default(Text("Twitter")) {
+                                // Attempt to use SLComposeViewController for Twitter (now “X”)
+                                if let composeVC = SLComposeViewController(forServiceType: SLServiceTypeTwitter) {
+                                    composeVC.setInitialText(shareVerse())
+                                    if let rootVC = UIApplication.shared.windows.first?.rootViewController {
+                                        rootVC.present(composeVC, animated: true, completion: nil)
+                                    }
+                                }
+                                // If that fails, try opening Twitter via its URL scheme.
+                                else if let urlEncodedText = shareVerse().addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+                                        let url = URL(string: "twitter://post?message=\(urlEncodedText)"),
+                                        UIApplication.shared.canOpenURL(url) {
+                                    UIApplication.shared.open(url, options: [:], completionHandler: nil)
+                                }
                             },
                             .default(Text("Favorito")) {
                                 toggleFavorite()
@@ -109,6 +126,10 @@ struct VerseDetailView: View {
                 }
             }
         }
+    }
+    
+    private func shareVerse() -> String {
+        "\(verseDetails.bookName) \(verseDetails.chapterNumber):\(verseDetails.verseNumber)\n\(verseDetails.verseText)"
     }
     
     private var backButton: some View {
