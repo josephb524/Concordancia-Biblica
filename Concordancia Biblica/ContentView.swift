@@ -2,56 +2,44 @@
 //  ContentView.swift
 //  Concordancia Biblica
 //
-//  Created by Jose Pimentel on 6/22/24.
-//
 
 import SwiftUI
 
 struct ContentView: View {
-    @AppStorage("isDarkMode") private var isDarkMode = false
-    let bible: Bible = Bundle.main.decode("bible_rvr1960.json")
-    @StateObject private var favoritesManager = FavoritesManager()
-    
-    init() {
-        setupTabBarAppearance()
-    }
-    
-    var body: some View {
-        ZStack {
-            Color(.systemBackground)
-                .edgesIgnoringSafeArea(.all)
-            TabView {
-                SearchView(bible: bible)
-                    .tabItem {
-                        Label("Buscar", systemImage: "magnifyingglass")
-                    }
-                    .environmentObject(favoritesManager)
-                
-                FavoritesView(bible: bible)
-                    .tabItem {
-                        Label("Favoritos", systemImage: "star.fill")
-                    }
-                    .environmentObject(favoritesManager)
-                
-                SettingsView()
-                    .tabItem {
-                        Label("Configuraciones", systemImage: "gearshape")
-                    }
-            }
-            .preferredColorScheme(isDarkMode ? .dark : .light)
-            .navigationBarBackButtonHidden()
-        }
-    }
-    private func setupTabBarAppearance() {
-            let appearance = UITabBarAppearance()
-            appearance.configureWithOpaqueBackground()
-        appearance.backgroundColor = UIColor.systemBackground 
-            
-            UITabBar.appearance().standardAppearance = appearance
-            UITabBar.appearance().scrollEdgeAppearance = appearance
-        }
-}
+    let database: BibleDatabase
 
-#Preview {
-    ContentView()
+    @Environment(AppSettings.self) private var settings
+    @Environment(AppRouter.self) private var router
+
+    var body: some View {
+        @Bindable var router = router
+
+        TabView(selection: $router.selectedTab) {
+            // Search leads: the app is a concordance first, and it's the tab
+            // it opens on (see AppRouter.selectedTab).
+            SearchView(database: database)
+                .tabItem { Label("Buscar", systemImage: "magnifyingglass") }
+                .tag(AppRouter.Tab.search)
+
+            BibleBrowserView(database: database)
+                .tabItem { Label("Biblia", systemImage: "book") }
+                .tag(AppRouter.Tab.browse)
+
+            FavoritesView(database: database)
+                .tabItem { Label("Favoritos", systemImage: "star") }
+                .tag(AppRouter.Tab.favorites)
+
+            SettingsView()
+                .tabItem { Label("Ajustes", systemImage: "gearshape") }
+                .tag(AppRouter.Tab.settings)
+        }
+        .tint(Brand.blue)
+        .preferredColorScheme(settings.appearance.colorScheme)
+        .onOpenURL { url in
+            router.open(url, books: database.books)
+        }
+        #if DEBUG
+        .task { await router.applyLaunchSeeds(books: database.books, database: database) }
+        #endif
+    }
 }

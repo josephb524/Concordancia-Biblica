@@ -2,61 +2,123 @@
 //  FavoritesView.swift
 //  Concordancia Biblica
 //
-//  Created by Jose Pimentel on 6/22/24.
-//
 
 import SwiftUI
 
 struct FavoritesView: View {
-    
-    @EnvironmentObject var favoritesManager: FavoritesManager
-    
-    let bible: Bible
+    let database: BibleDatabase
+
+    @Environment(FavoritesStore.self) private var favorites
+
+    @State private var verses: [Verse] = []
+    @State private var filter = ""
+    @State private var path = NavigationPath()
 
     var body: some View {
-        NavigationView {
-            VStack {
-                if favoritesManager.favoriteVerses.isEmpty {
-                    Text("Aún no hay favoritos.")
-                        .foregroundColor(.gray)
-                        .padding()
-                } else {
-                    List {
-                        ForEach(favoritesManager.favoriteVerses) { favorite in
-                            NavigationLink {
-                                VerseDetailView(
-                                    searchText: "",
-                                    searchResults: favoritesManager.favoriteVerses,
-                                    index: favoritesManager.favoriteVerses.firstIndex(where: { $0.id == favorite.id }) ?? 0,
-                                    bible: bible
-                                )
-                            } label: {
-                                VStack(alignment: .leading) {
-                                    Text("\(favorite.bookName.capitalized) \(favorite.chapterNumber):\(favorite.verseNumber)")
-                                        .font(.headline)
-                                    Text(favorite.verseText)
-                                        .lineLimit(2)
-                                        .truncationMode(.tail)
-                                        .font(.body)
-                                }
-                            }
+        @Bindable var favorites = favorites
+
+        NavigationStack(path: $path) {
+            screen
+                .brandScreen(title: "Favoritos",
+                             headerChrome: { filterBar },
+                             trailing: { sortMenu })
+                .background(Color(.systemGroupedBackground))
+                .navigationDestination(for: Route.self) { route in
+                    RouteView(route: route, database: database)
+                }
+        }
+        .task(id: favorites.favorites) { await reload() }
+    }
+
+    @ViewBuilder
+    private var screen: some View {
+        if favorites.isEmpty {
+            ContentUnavailableView {
+                Label {
+                    Text("Aún no hay favoritos")
+                } icon: {
+                    Image(systemName: "star")
+                        .foregroundStyle(Brand.blue)
+                }
+            } description: {
+                Text("Toca la estrella en un versículo para guardarlo aquí.")
+            }
+        } else {
+            list
+        }
+    }
+
+    @ViewBuilder
+    private var filterBar: some View {
+        if !favorites.isEmpty {
+            BrandChromeStrip {
+                BrandSearchField(text: $filter, prompt: "Filtrar favoritos")
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var sortMenu: some View {
+        @Bindable var favorites = favorites
+
+        if !favorites.isEmpty {
+            Menu {
+                Picker("Ordenar", selection: $favorites.order) {
+                    ForEach(FavoritesStore.Order.allCases) { order in
+                        Text(order.label).tag(order)
+                    }
+                }
+            } label: {
+                Label("Ordenar", systemImage: "arrow.up.arrow.down")
+            }
+        }
+    }
+
+    private var filtered: [Verse] {
+        guard !filter.isEmpty else { return verses }
+        let needle = filter.folding(options: [.diacriticInsensitive, .caseInsensitive],
+                                    locale: nil)
+        return verses.filter {
+            $0.text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil)
+                .contains(needle)
+                || $0.reference.folding(options: [.diacriticInsensitive, .caseInsensitive],
+                                        locale: nil).contains(needle)
+        }
+    }
+
+    private var list: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: Metric.stackGap) {
+                ForEach(Array(filtered.enumerated()), id: \.element.id) { index, verse in
+                    NavigationLink(value: Route.verse(
+                        VerseTarget(ids: filtered.map(\.id), index: index)
+                    )) {
+                        VerseRow(verse: verse)
+                    }
+                    .buttonStyle(.plain)
+                    // The card layout has no swipe-to-delete, so removal is a
+                    // swipe action's natural replacement: a context menu.
+                    .contextMenu {
+                        Button(role: .destructive) {
+                            favorites.remove(verse.id)
+                        } label: {
+                            Label("Quitar de favoritos", systemImage: "star.slash")
                         }
-                        .onDelete(perform: delete)
                     }
                 }
             }
-            .navigationTitle("Favoritos")
-            .toolbarBackground(Colors.shared.navigationBarGradient, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
-            .navigationBarItems(trailing: EditButton())
+            .padding(.horizontal, Metric.gutter)
+            .padding(.vertical, 12)
+            .readingWidth()
         }
-        .navigationViewStyle(StackNavigationViewStyle())
+        .overlay {
+            if filtered.isEmpty && !filter.isEmpty {
+                ContentUnavailableView.search(text: filter)
+            }
+        }
     }
 
-    private func delete(at offsets: IndexSet) {
-        for index in offsets {
-            let verseId = favoritesManager.favoriteVerses[index].id
-            favoritesManager.removeFromFavorites(verseId: verseId)
-        }
+    private func reload() async {
+        verses = (try? await database.verses(ids: favorites.orderedIDs)) ?? []
     }
 }
